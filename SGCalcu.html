@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Grade Calculator</title>
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+  <link rel="stylesheet" href="https://pyscript.net/releases/2024.3.1/core.css">
+  <script type="module" src="https://pyscript.net/releases/2024.3.1/core.js"></script>
+
+  <style>
+    body {
+      background: #a9c7e8;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      padding-top: 90px;
+      padding-bottom: 50px;
+      text-align: center;
+    }
+
+    .navbar-custom {
+      background-color: #2b5f96;
+    }
+
+    .navbar-custom .navbar-brand,
+    .navbar-custom .nav-link {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .navbar-custom .nav-link:hover {
+      text-decoration: underline;
+    }
+
+    .navbar-custom .navbar-toggler {
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    .navbar-custom .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    .calcu {
+      background: linear-gradient(to left, #053160, #568fcb);
+      padding: 15px;
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: #ffffff;
+      border-radius: 8px;
+    }
+
+    .box {
+      background: linear-gradient(to right, #7772d8, #babeed);
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: #ffffff;
+    }
+
+    #output2 {
+      background: linear-gradient(to left, #1f387d, #7c9afb);
+      padding: 15px;
+      border-radius: 5px;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      color: white;
+    }
+
+    .button {
+      background: linear-gradient(to right, #223d82, #6871eb);
+      color: #ffffff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    input.form-control {
+      width: 200px;
+      margin: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">College of Arts and Technology</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="SGCalcu.html">Student Grade Calculator</a></li>
+          <li class="nav-item"><a class="nav-link" href="Clubs.html">Club Info</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="calcu">
+    <h1>Student Grade Calculator</h1>
+  </div>
+
+
+  <p>First Name: <input id="fname" class="form-control"></p>
+  <p>Last Name: <input id="lname" class="form-control"></p>
+
+  <h3>Subject Grades</h3>
+  <p>Science: <input id="Science" type="number" class="form-control"></p>
+  <p>Math: <input id="Math" type="number" class="form-control"></p>
+  <p>English: <input id="English" type="number" class="form-control"></p>
+  <p>SS: <input id="SS" type="number" class="form-control"></p>
+  <p>ICT: <input id="ICT" type="number" class="form-control"></p>
+  <p>PE: <input id="PE" type="number" class="form-control"></p>
+
+
+  <button class="button mt-3" py-click="button">Calculate Average</button>
+
+  <div class="box mt-4">
+    <p>Name: <span id="studentname"></span></p>
+  </div>
+
+ 
+  <p id="output"></p>
+  <div id="output2"></div>
+
+  
+  <py-script>
+from pyscript import document
+
+def get(x):
+    v = document.getElementById(x).value
+    if v == "":
+        v = "0"
+    return float(v)
+
+def button(e):
+    fname = document.getElementById("fname").value
+    lname = document.getElementById("lname").value
+    document.getElementById("studentname").innerHTML = fname + " " + lname
+
+    Science = get("Science")
+    Math = get("Math")
+    English = get("English")
+    SS = get("SS")
+    ICT = get("ICT")
+    PE = get("PE")
+
+    avg = (Science + Math + English + SS + ICT + PE) / 6
+    avg = round(avg, 2)
+
+    t = (
+        f"Science: {Science}<br>"
+        f"Math: {Math}<br>"
+        f"English: {English}<br>"
+        f"SS: {SS}<br>"
+        f"ICT: {ICT}<br>"
+        f"PE: {PE}"
+    )
+
+    document.getElementById("output").innerHTML = t
+    document.getElementById("output2").innerHTML = f"Your general weighted average is {avg}"
+  </py-script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
